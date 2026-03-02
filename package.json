@@ -1,0 +1,24 @@
+{
+  "name": "openclaw-office",
+  "version": "1.0.0",
+  "description": "AI Company Simulator - Manage OpenClaw subagents as employees in a pixel-art isometric office",
+  "private": true,
+  "workspaces": [
+    "frontend",
+    "server"
+  ],
+  "scripts": {
+    "dev": "concurrently \"npm run dev:server\" \"npm run dev:frontend\"",
+    "dev:server": "cd server && npm run dev",
+    "dev:frontend": "cd frontend && npm run dev",
+    "build": "cd frontend && npm run build",
+    "start": "cd server && npm start",
+    "install:all": "npm install && cd server && npm install && cd ../frontend && npm install"
+  },
+  "keywords": ["openclaw", "subagent", "office", "simulator", "ai"],
+  "author": "OpenClaw",
+  "license": "MIT",
+  "devDependencies": {
+    "concurrently": "^8.2.2"
+  }
+}

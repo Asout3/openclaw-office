@@ -1,0 +1,319 @@
+// Procedural pixel art generator for office assets
+export class PixelArtGenerator {
+  private static colors = {
+    desk: 0x8B4513,
+    deskDark: 0x654321,
+    chair: 0x2F4F4F,
+    chairLight: 0x466666,
+    computer: 0x333333,
+    screen: 0x87CEEB,
+    floor: 0xE8DCC8,
+    floorDark: 0xD4C5A9,
+    wall: 0xF5F5DC,
+    plant: 0x228B22,
+    plantPot: 0xCD853F,
+    whiteboard: 0xFFFFFF,
+    table: 0xDEB887,
+    carpet: 0xB22222
+  };
+
+  static generateDeskTexture(app: any): any {
+    const graphics = new (await import('pixi.js')).Graphics();
+    
+    // Desk top (isometric)
+    graphics.beginFill(this.colors.desk);
+    graphics.moveTo(0, -20);
+    graphics.lineTo(40, -40);
+    graphics.lineTo(80, -20);
+    graphics.lineTo(40, 0);
+    graphics.closePath();
+    graphics.endFill();
+    
+    // Desk front
+    graphics.beginFill(this.colors.deskDark);
+    graphics.moveTo(0, -20);
+    graphics.lineTo(40, 0);
+    graphics.lineTo(40, 30);
+    graphics.lineTo(0, 10);
+    graphics.closePath();
+    graphics.endFill();
+    
+    // Desk side
+    graphics.beginFill(this.colors.desk);
+    graphics.moveTo(40, 0);
+    graphics.lineTo(80, -20);
+    graphics.lineTo(80, 10);
+    graphics.lineTo(40, 30);
+    graphics.closePath();
+    graphics.endFill();
+    
+    return app.renderer.generateTexture(graphics);
+  }
+
+  static generateChairTexture(app: any): any {
+    const graphics = new (await import('pixi.js')).Graphics();
+    
+    // Seat
+    graphics.beginFill(this.colors.chair);
+    graphics.drawEllipse(20, 15, 18, 12);
+    graphics.endFill();
+    
+    // Backrest
+    graphics.beginFill(this.colors.chairLight);
+    graphics.moveTo(5, 15);
+    graphics.lineTo(35, 15);
+    graphics.lineTo(32, -15);
+    graphics.lineTo(8, -15);
+    graphics.closePath();
+    graphics.endFill();
+    
+    // Base
+    graphics.beginFill(0x444444);
+    graphics.moveTo(15, 20);
+    graphics.lineTo(25, 20);
+    graphics.lineTo(22, 35);
+    graphics.lineTo(18, 35);
+    graphics.closePath();
+    graphics.endFill();
+    
+    return app.renderer.generateTexture(graphics);
+  }
+
+  static generateComputerTexture(app: any): any {
+    const graphics = new (await import('pixi.js')).Graphics();
+    
+    // Monitor
+    graphics.beginFill(this.colors.computer);
+    graphics.drawRect(10, -25, 30, 25);
+    graphics.endFill();
+    
+    // Screen
+    graphics.beginFill(this.colors.screen);
+    graphics.drawRect(13, -22, 24, 18);
+    graphics.endFill();
+    
+    // Stand
+    graphics.beginFill(0x555555);
+    graphics.moveTo(20, 0);
+    graphics.lineTo(30, 0);
+    graphics.lineTo(28, 8);
+    graphics.lineTo(22, 8);
+    graphics.closePath();
+    graphics.endFill();
+    
+    // Keyboard
+    graphics.beginFill(this.colors.computer);
+    graphics.moveTo(5, 5);
+    graphics.lineTo(45, 5);
+    graphics.lineTo(42, 12);
+    graphics.lineTo(8, 12);
+    graphics.closePath();
+    graphics.endFill();
+    
+    return app.renderer.generateTexture(graphics);
+  }
+
+  static generatePlantTexture(app: any): any {
+    const graphics = new (await import('pixi.js')).Graphics();
+    
+    // Pot
+    graphics.beginFill(this.colors.plantPot);
+    graphics.moveTo(10, 20);
+    graphics.lineTo(30, 20);
+    graphics.lineTo(27, 35);
+    graphics.lineTo(13, 35);
+    graphics.closePath();
+    graphics.endFill();
+    
+    // Plant leaves
+    graphics.beginFill(this.colors.plant);
+    graphics.drawCircle(20, 10, 8);
+    graphics.drawCircle(12, 15, 6);
+    graphics.drawCircle(28, 15, 6);
+    graphics.drawCircle(20, 0, 7);
+    graphics.endFill();
+    
+    return app.renderer.generateTexture(graphics);
+  }
+
+  static generateWhiteboardTexture(app: any): any {
+    const graphics = new (await import('pixi.js')).Graphics();
+    
+    // Board
+    graphics.beginFill(this.colors.whiteboard);
+    graphics.lineStyle(2, 0x888888);
+    graphics.drawRect(0, 0, 100, 60);
+    graphics.endFill();
+    
+    // Some "writing"
+    graphics.lineStyle(1, 0x333333);
+    graphics.moveTo(10, 15);
+    graphics.lineTo(90, 15);
+    graphics.moveTo(10, 30);
+    graphics.lineTo(70, 30);
+    graphics.moveTo(10, 45);
+    graphics.lineTo(50, 45);
+    
+    return app.renderer.generateTexture(graphics);
+  }
+
+  static generateMeetingTableTexture(app: any): any {
+    const graphics = new (await import('pixi.js')).Graphics();
+    
+    // Table top
+    graphics.beginFill(this.colors.table);
+    graphics.moveTo(0, -30);
+    graphics.lineTo(80, -60);
+    graphics.lineTo(160, -30);
+    graphics.lineTo(80, 0);
+    graphics.closePath();
+    graphics.endFill();
+    
+    return app.renderer.generateTexture(graphics);
+  }
+
+  static generateFloorTileTexture(app: any): any {
+    const graphics = new (await import('pixi.js')).Graphics();
+    
+    // Isometric tile
+    graphics.beginFill(this.colors.floor);
+    graphics.lineStyle(1, this.colors.floorDark);
+    graphics.moveTo(0, -32);
+    graphics.lineTo(64, 0);
+    graphics.lineTo(0, 32);
+    graphics.lineTo(-64, 0);
+    graphics.closePath();
+    graphics.endFill();
+    
+    return app.renderer.generateTexture(graphics);
+  }
+
+  static async generateAgentTextures(app: any): Promise<Record<string, any>> {
+    const textures: Record<string, any> = {};
+    const { Graphics } = await import('pixi.js');
+    
+    const roles = [
+      { name: 'coder', color: 0x4169E1, hatColor: 0x1E90FF },
+      { name: 'researcher', color: 0x9932CC, hatColor: 0xBA55D3 },
+      { name: 'writer', color: 0xFF6347, hatColor: 0xFF4500 },
+      { name: 'designer', color: 0xFF1493, hatColor: 0xFF69B4 },
+      { name: 'analyst', color: 0x32CD32, hatColor: 0x00FF00 },
+      { name: 'manager', color: 0xFFD700, hatColor: 0xFFA500 },
+      { name: 'tester', color: 0x00CED1, hatColor: 0x48D1CC },
+      { name: 'devops', color: 0x696969, hatColor: 0x808080 }
+    ];
+
+    for (const role of roles) {
+      // Idle state
+      const idleGraphics = new Graphics();
+      this.drawAgentBody(idleGraphics, role.color, role.hatColor, 'idle');
+      textures[`${role.name}_idle`] = app.renderer.generateTexture(idleGraphics);
+      
+      // Working state
+      const workGraphics = new Graphics();
+      this.drawAgentBody(workGraphics, role.color, role.hatColor, 'working');
+      textures[`${role.name}_working`] = app.renderer.generateTexture(workGraphics);
+      
+      // Thinking state
+      const thinkGraphics = new Graphics();
+      this.drawAgentBody(thinkGraphics, role.color, role.hatColor, 'thinking');
+      textures[`${role.name}_thinking`] = app.renderer.generateTexture(thinkGraphics);
+      
+      // Talking state
+      const talkGraphics = new Graphics();
+      this.drawAgentBody(talkGraphics, role.color, role.hatColor, 'talking');
+      textures[`${role.name}_talking`] = app.renderer.generateTexture(talkGraphics);
+      
+      // Error state
+      const errorGraphics = new Graphics();
+      this.drawAgentBody(errorGraphics, 0xFF0000, 0x8B0000, 'error');
+      textures[`${role.name}_error`] = app.renderer.generateTexture(errorGraphics);
+    }
+    
+    return textures;
+  }
+
+  private static drawAgentBody(graphics: any, bodyColor: number, hatColor: number, state: string): void {
+    // Body
+    graphics.beginFill(bodyColor);
+    if (state === 'working') {
+      graphics.drawEllipse(16, 20, 12, 15);
+    } else if (state === 'thinking') {
+      graphics.drawEllipse(16, 18, 11, 14);
+    } else {
+      graphics.drawEllipse(16, 22, 12, 14);
+    }
+    graphics.endFill();
+    
+    // Head
+    graphics.beginFill(0xFFDBAC);
+    graphics.drawCircle(16, 8, 8);
+    graphics.endFill();
+    
+    // Hat/Role indicator
+    graphics.beginFill(hatColor);
+    if (state === 'manager') {
+      // Crown for manager
+      graphics.moveTo(8, 2);
+      graphics.lineTo(24, 2);
+      graphics.lineTo(22, -6);
+      graphics.lineTo(18, -2);
+      graphics.lineTo(16, -8);
+      graphics.lineTo(14, -2);
+      graphics.lineTo(10, -6);
+      graphics.closePath();
+    } else {
+      // Regular cap
+      graphics.drawEllipse(16, 2, 9, 4);
+      graphics.drawRect(7, -4, 18, 6);
+    }
+    graphics.endFill();
+    
+    // Eyes (expression based on state)
+    graphics.beginFill(0x000000);
+    if (state === 'error') {
+      // X eyes
+      graphics.lineStyle(1, 0x000000);
+      graphics.moveTo(12, 6);
+      graphics.lineTo(16, 10);
+      graphics.moveTo(16, 6);
+      graphics.lineTo(12, 10);
+      graphics.moveTo(18, 6);
+      graphics.lineTo(22, 10);
+      graphics.moveTo(22, 6);
+      graphics.lineTo(18, 10);
+    } else if (state === 'thinking') {
+      // One eye looking up
+      graphics.drawCircle(13, 8, 1.5);
+      graphics.beginFill(0xFFFFFF);
+      graphics.drawCircle(13, 7, 0.5);
+      graphics.endFill();
+      graphics.beginFill(0x000000);
+      graphics.drawCircle(19, 7, 1.5);
+    } else if (state === 'talking') {
+      // Open mouth
+      graphics.drawCircle(13, 8, 1.5);
+      graphics.drawCircle(19, 8, 1.5);
+      graphics.endFill();
+      graphics.beginFill(0xFF6B6B);
+      graphics.drawEllipse(16, 12, 3, 2);
+    } else {
+      // Normal eyes
+      graphics.drawCircle(13, 8, 1.5);
+      graphics.drawCircle(19, 8, 1.5);
+    }
+    graphics.endFill();
+    
+    // Status indicator bubble for thinking
+    if (state === 'thinking') {
+      graphics.beginFill(0xFFD700);
+      graphics.lineStyle(1, 0xFFA500);
+      graphics.drawCircle(28, -5, 4);
+      graphics.endFill();
+      graphics.lineStyle(0);
+      graphics.beginFill(0xFFD700);
+      graphics.drawCircle(24, 2, 2);
+      graphics.endFill();
+    }
+  }
+}
